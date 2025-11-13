@@ -30,20 +30,5 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Jar with Gradle
-        run: ./gradlew jar
-
-      - name: a
-        run: ./gradlew run --args="10 + 5"
-
-      - name: b
-        run: java -jar build/libs/SimpleCalculator-1.0.0.jar 10 + 5
-
       - name: Junit Test
-        run: ./gradlew test
-
-      - name: c
-        run: ./gradlew jacocoTestReport
-
-      - name: d
         run: ./gradlew test
