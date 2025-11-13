@@ -2,7 +2,7 @@ name: Java CI with Gradle
 
 on:
   push:
-    branches: [main, develop, feature/*]
+    branches: [main, develop, feature/kikuchi]
 
 # dorny/test-reporterに必要な権限追加
 permissions:
@@ -16,9 +16,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: 
+        uses: actions/checkout@v5
       - name: Set up JDK 21
-        uses: 
+        uses: actions/setup-java@v5
+        with:
           java-version: "21"
           distribution: "temurin"
           cache: "gradle"
@@ -29,5 +30,20 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: 
-        run: 
+      - name: Jar with Gradle
+        run: ./gradlew jar
+
+      - name: a
+        run: ./gradlew run --args="10 + 5"
+
+      - name: b
+        run: java -jar build/libs/SimpleCalculator-1.0.0.jar 10 + 5
+
+      - name: Junit Test
+        run: ./gradlew test
+
+      - name: c
+        run: ./gradlew jacocoTestReport
+
+      - name: d
+        run: ./gradlew test
